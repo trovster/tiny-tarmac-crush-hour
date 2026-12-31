@@ -91,7 +91,13 @@ export class World {
     }
     if (r.kind !== 'kick') return
     const z = r.long / 2, h = r.high
-    quad(shade(ramp, 0.6), [[w, 0, z], [w, h, z], [-w, h, z], [-w, 0, z]].reverse()); quad(shade(ramp, 0.6), [[-w - BANK, 0, z], [-w, h, z], [-w, 0, z], [-w, 0, z]].reverse()); quad(shade(ramp, 0.6), [[w, 0, z], [w, h, z], [w + BANK, 0, z], [w + BANK, 0, z]].reverse())
+    // The back: one bank of mud from side to side, dented here and there. The edges stay straight, to meet the sides.
+    const mud = shade(ramp, 0.6).lerp(new Color(0x5e3f28), 0.6), rand = seeded(Math.round(r.long * r.wide * h) + 7), across = 9, up = 5
+    const lumps = Array.from({ length: up + 1 }, (_, v) => Array.from({ length: across + 1 }, (_, u) => {
+      const edge = !u || !v || u === across || v === up, y = h * (v + (edge ? 0 : (rand() - 0.5) * 0.6)) / up, x = (u + (edge ? 0 : (rand() - 0.5) * 0.6)) / across * 2 - 1
+      return [x * (w + BANK * (1 - y / h)), y, z - (edge ? 0 : rand() * 0.4)]
+    }))
+    for (let v = 0; v < up; v++) for (let u = 0; u < across; u++) quad(shade(mud, 0.86 + rand() * 0.26), [lumps[v][u], lumps[v][u + 1], lumps[v + 1][u + 1], lumps[v + 1][u]])
     for (let i = 0; i < 7; i++) b.box(i % 2 ? YELLOW : INK, r.wide / 7, 0.7, 0.1, { x: -w + (i + 0.5) * r.wide / 7, y: h - 0.78, z: z + 0.02 })
     for (const s of [-1, 1]) b.box(INK, 0.14, h + 1.5, 0.14, { x: s * (w - 0.1), z: z + 0.1 }).box(s > 0 ? YELLOW : RED, 0.9, 0.55, 0.05, { x: s * (w - 0.1) + 0.5, y: h + 0.9, z: z + 0.1 })
   }
