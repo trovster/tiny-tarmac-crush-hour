@@ -207,7 +207,7 @@ export class Game {
   /** The start lights, the last ten seconds, and a word of advice. */
   private announce() {
     const { show } = this, { car } = show, touch = document.body.classList.contains('touch')
-    const lamps = show.countdown > 0 ? Math.max(0, Math.min(3, Math.ceil((3.2 - show.countdown) / 0.9))) : -1
+    const lamps = show.countdown > 0 ? Math.max(0, Math.min(3, Math.ceil(3 - show.countdown / 0.9))) : -1 // a light every 0.9 s, and go on the next beat
     if (lamps !== this.lamps) {
       if (lamps > 0) this.sound?.play('light')
       if (lamps < 0) { this.sound?.play('go'); this.haptics.play(FEEL.go); this.ui.toast('Go on, then!') }

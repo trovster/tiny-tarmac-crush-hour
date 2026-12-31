@@ -32,7 +32,7 @@ export class Show {
   readonly colour: number
   readonly number: number
   readonly auto: boolean
-  countdown = 3.2
+  countdown = 3.1
   left = SHOW
   /** Seconds since the start. */
   time = 0
