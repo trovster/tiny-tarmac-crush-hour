@@ -85,7 +85,6 @@ body:not(.touch) .touch-controls { display: none; }
 .pad.reset { position: absolute; right: calc(var(--gap) + var(--r)); top: calc(var(--gap) * 2 + var(--t) + clamp(44px, 7.4vmin, 60px)); width: clamp(44px, 7.4vmin, 60px); height: clamp(44px, 7.4vmin, 60px); font-size: clamp(20px, 3.4vmin, 28px); }
 /* Title */
 .title { isolation: isolate; display: grid; grid-template-columns: 1fr minmax(0, min(50vw, 640px)); align-items: center; gap: 0 3vw; padding: calc(var(--gap) + var(--t)) calc(4vw + var(--r)) calc(var(--gap) + var(--b)) calc(4vw + var(--l)); transition: opacity .25s; }
-.title::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, var(--accent) 32%, transparent 36%) 0 0 / 22px 22px, radial-gradient(circle, var(--accent) 32%, transparent 36%) 11px 11px / 22px 22px; mask: linear-gradient(100deg, #000 0, #0009 18%, transparent 42%); -webkit-mask: linear-gradient(100deg, #000 0, #0009 18%, transparent 42%); }
 body:not([data-screen=title]) .title { opacity: 0; visibility: hidden; }
 .lockup { margin: 0; width: min(100%, 720px); }
 .logo-art { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 10px 0 #0003); }
@@ -192,7 +191,6 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 .4em; }
 
 @media (max-aspect-ratio: 1/1) {
   .title { grid-template-columns: 1fr; align-content: space-between; justify-items: center; padding: calc(var(--gap) + var(--t) + 54px) calc(var(--gap) + var(--r)) calc(var(--gap) + 1vh + var(--b)) calc(var(--gap) + var(--l)); }
-  .title::before { mask: linear-gradient(#000 0, #0009 16%, transparent 40%); -webkit-mask: linear-gradient(#000 0, #0009 16%, transparent 40%); }
   .lockup { width: min(84vw, 40vh, 620px); }
   .setup { width: min(100%, 620px); font-size: clamp(11px, min(1.75vh, 3.1vw), 18px); }
   .track { min-height: clamp(84px, 13.5vh, 170px); }
